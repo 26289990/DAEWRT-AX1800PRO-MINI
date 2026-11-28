@@ -152,9 +152,9 @@ jobs:
           path: |
             ./wrt/.ccache
             ./wrt/staging_dir
-          key: ${{ env.WRT_ARCH }}-${{ hashFiles('**/repo_flag') }}-rustfix-${{ env.WRT_DATE }}
+          key: ${{ env.WRT_ARCH }}-${{ hashFiles('**/repo_flag') }}-openvpnfix-${{ env.WRT_DATE }}
           restore-keys: |
-            ${{ env.WRT_ARCH }}-${{ hashFiles('**/repo_flag') }}-rustfix-
+            ${{ env.WRT_ARCH }}-${{ hashFiles('**/repo_flag') }}-openvpnfix-
 
       - name: Refresh the cache
         run: |
