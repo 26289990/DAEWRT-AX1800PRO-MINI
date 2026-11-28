@@ -138,6 +138,13 @@ rm -rf ../feeds/packages/net/{dae*}
 rm -rf ../feeds/packages/lang/rust
 git clone --depth=1 https://github.com/sbwml/packages_lang_rust.git ../feeds/packages/lang/rust
 
+# #修复OpenVPN配置文件冲突
+# luci-app-openvpn-server 3.0 和 openvpn-openssl 都提供 etc/config/openvpn，
+# apk 不允许两个包提供同一文件，安装时报
+# "trying to overwrite etc/config/openvpn owned by openvpn-openssl"。
+# 删除 luci 自带的那份配置，保留 openvpn-openssl 提供的标准配置。
+rm -f ../feeds/luci/applications/luci-app-openvpn-server/root/etc/config/openvpn
+
 # #更新golang为最新版
 #rm -rf ../feeds/packages/lang/golang
 #git clone -b 24.x https://github.com/sbwml/packages_lang_golang ../feeds/packages/lang/golang
