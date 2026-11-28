@@ -130,6 +130,14 @@ rm -rf ../feeds/luci/applications/luci-app-{mosdns,dockerman,dae*,bypass*}
 rm -rf ../feeds/packages/net/{dae*}
 #rm -rf ../feeds/packages/net/{v2ray-geodata,dae*}
 
+# #修复Rust编译失败
+# immortalwrt/packages(openwrt-25.12) 的 rust 1.96.0 会从 Rust 官方 CI 下载
+# rust-dev-1.96.0-x86_64-unknown-linux-gnu.tar.xz，该产物已被官方清理(404)，
+# 导致 package/feeds/packages/rust [host] failed to build。
+# 换用持续维护 CI LLVM 产物的 rust feed，避免 404（当前 rust 1.99.1）。
+rm -rf ../feeds/packages/lang/rust
+git clone --depth=1 https://github.com/sbwml/packages_lang_rust.git ../feeds/packages/lang/rust
+
 # #更新golang为最新版
 #rm -rf ../feeds/packages/lang/golang
 #git clone -b 24.x https://github.com/sbwml/packages_lang_golang ../feeds/packages/lang/golang
