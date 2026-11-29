@@ -2,6 +2,8 @@
 . $(dirname "$(realpath "$0")")/function.sh
 #修改默认主题
 sed -i "s/luci-theme-[a-zA-Z0-9_-]*/luci-theme-$WRT_THEME/g" $(find ./feeds/luci/collections/ -type f -name "Makefile")
+#强制修改 LuCI 出厂默认主题：直接改默认配置文件，不依赖 uci-defaults 脚本的首次安装判断
+sed -i "s|option mediaurlbase /luci-static/[a-zA-Z0-9_-]*|option mediaurlbase /luci-static/$WRT_THEME|g" feeds/luci/modules/luci-base/root/etc/config/luci
 #修改immortalwrt.lan关联IP
 sed -i "s/192\.168\.[0-9]*\.[0-9]*/$WRT_IP/g" $(find ./feeds/luci/modules/luci-mod-system/ -type f -name "flash.js")
 #添加编译日期标识
@@ -44,6 +46,7 @@ if [ -d ../files ]; then
 	cp -rf ../files/* files/ 2>/dev/null || true
 	echo "files/ has been copied!"
 fi
+chmod +x files/etc/uci-defaults/* 2>/dev/null || true
 
 #配置文件修改
 echo "CONFIG_PACKAGE_luci=y" >> ./.config
