@@ -79,6 +79,10 @@ UPDATE_PACKAGE "luci-app-store" "kenzok8/small-package" "main" "pkg"
 UPDATE_PACKAGE "luci-lib-taskd" "kenzok8/small-package" "main" "pkg"
 UPDATE_PACKAGE "luci-lib-xterm" "kenzok8/small-package" "main" "pkg"
 UPDATE_PACKAGE "taskd" "kenzok8/small-package" "main" "pkg"
+# iStoreOS 首页(istorex + quickstart)，第4参数pkg从大杂烩仓库提取
+# quickstart 用模糊匹配会同时带出 luci-app-quickstart(前端) 和 quickstart(后端)
+UPDATE_PACKAGE "quickstart" "kenzok8/small-package" "main" "pkg"
+UPDATE_PACKAGE "luci-app-istorex" "kenzok8/small-package" "main" "pkg"
 
 #更新软件包版本
 UPDATE_VERSION() {
