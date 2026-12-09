@@ -1,0 +1,9 @@
+#!/bin/sh
+# 首次开机给 OpenClash Meta 核心补齐可执行权限
+# 说明：通过 files/ 打包进固件的文件，其可执行位在部分构建流程中会丢失，
+# 这里在 uci-defaults（首次启动）阶段显式设为 755。
+CORE="/etc/openclash/core/clash_meta"
+if [ -f "$CORE" ]; then
+	chmod 755 "$CORE"
+fi
+exit 0
